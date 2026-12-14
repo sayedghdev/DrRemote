@@ -1,0 +1,11 @@
+plugins { id 'com.android.application' version '8.10.1' apply false }
+subprojects {
+    apply plugin: 'com.android.application'
+    android {
+        namespace "net.darremote.tv"
+        compileSdk 36
+        defaultConfig { minSdk 26; targetSdk 36; applicationId 'net.darremote.tv'; versionCode 45; versionName '2.1.13' }
+        compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    }
+}
+

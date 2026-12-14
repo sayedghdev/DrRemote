@@ -1,0 +1,23 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dr Remote</title><link rel="stylesheet" href="tv.css"></head>
+<body>
+<header><div class="brand"><img src="icon.png" alt="">Dr Remote</div><div class="right"><button id="lang">English</button><span id="state"></span></div></header>
+<main>
+<section id="address" hidden>
+<div class="copy"><small data-i="start"></small><h1 data-i="phone"></h1><p data-i="network"></p>
+<form id="open"><input id="ip" inputmode="decimal" dir="ltr" placeholder="192.168.1.20" maxlength="29" aria-label="IP"><button class="primary" data-i="next"></button></form></div>
+<div class="art"><img src="icon.png" alt=""></div></section>
+<section id="pair" hidden>
+<div class="copy"><small data-i="pair"></small><h1 data-i="scan"></h1><p data-i="steps"></p>
+<form id="login"><label for="pin" data-i="or"></label><div class="inline"><input id="pin" type="password" dir="ltr" autocomplete="off" inputmode="numeric" maxlength="6" placeholder="000000"><button id="join" class="primary" data-i="join"></button></div></form>
+<button id="change" class="link" data-i="change"></button></div>
+<div class="qr"><img id="code" alt="QR"><div id="clock" dir="ltr"></div></div>
+</section>
+<section id="room" hidden><div class="copy"><small data-i="ready"></small><h1 id="name"></h1><p id="note"></p><div class="actions"><button id="play" class="primary" data-i="play" hidden></button><button id="save" data-i="save" hidden></button><button id="leave" data-i="leave"></button></div><progress hidden id="bar" max="100"></progress></div>
+<div class="shelf"><small data-i="local"></small><p id="empty" data-i="empty"></p><div id="files"></div></div></section>
+<section id="ended" hidden><div><h1 data-i="ended"></h1><p data-i="restart"></p><button id="reload" class="primary" data-i="again"></button></div></section>
+<div id="msg" role="status"></div>
+</main>
+<footer><span id="site" dir="ltr"></span><span>Dr Remote &nbsp; / &nbsp; 2.1.0</span></footer>
+<div id="stage" hidden><video id="video" playsinline controls></video><img id="picture" alt="" hidden><button id="exit" data-i="back"></button><span id="hint"></span></div>
+<script src="tv.js"></script></body></html>

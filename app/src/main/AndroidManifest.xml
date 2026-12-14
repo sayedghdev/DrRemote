@@ -1,0 +1,43 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="net.darremote.tv" android:versionCode="45" android:versionName="2.1.13">
+<uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-feature android:name="android.hardware.microphone" android:required="false"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+<uses-permission android:name="android.permission.CAMERA"/>
+<uses-feature android:name="android.hardware.camera" android:required="false"/>
+<uses-feature android:name="android.hardware.camera.any" android:required="false"/>
+<uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+<uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+<uses-permission android:name="android.permission.WAKE_LOCK"/>
+<uses-permission android:name="android.permission.TURN_SCREEN_ON"/>
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+<uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"/>
+<uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+<uses-feature android:name="android.software.leanback" android:required="false"/><uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+<uses-feature android:name="android.hardware.wifi" android:required="false"/><uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+<queries>
+<intent><action android:name="android.settings.ACCESSIBILITY_SETTINGS"/></intent>
+<package android:name="me.zhanghai.android.files"/>
+</queries>
+<application android:name="net.darremote.RemoteApp" android:banner="@drawable/banner" android:allowBackup="false" android:usesCleartextTraffic="true" android:label="@string/app_name" android:icon="@drawable/remote" android:theme="@android:style/Theme.Material.NoActionBar">
+<activity android:name="net.darremote.mobile.DirectTv" android:exported="false"/>
+<activity android:name="net.darremote.mobile.WebPanel" android:exported="false"/>
+<activity android:name="net.darremote.mobile.Scan" android:exported="false"/>
+<activity android:name="net.darremote.Start" android:exported="true" android:launchMode="singleTop"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="android.intent.category.DEFAULT"/></intent-filter><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/><category android:name="android.intent.category.DEFAULT"/></intent-filter></activity>
+<service android:name=".TvShare" android:exported="false" android:foregroundServiceType="mediaProjection"/>
+<receiver android:name="net.darremote.tv.AutoReceive" android:exported="false"><intent-filter>
+<action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+</intent-filter></receiver>
+<activity android:name="net.darremote.tv.DesktopScreen" android:exported="false" android:screenOrientation="landscape" android:launchMode="singleTop"/>
+<service android:name=".Hub" android:foregroundServiceType="connectedDevice" android:exported="false"/>
+<service android:name=".Keys" android:enabled="true" android:description="@string/service_info" android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"><intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter><meta-data android:name="android.accessibilityservice" android:resource="@xml/access"/></service>
+<activity android:name="net.darremote.tv.InputPanel" android:exported="false" android:theme="@android:style/Theme.Material.Dialog.NoActionBar" android:excludeFromRecents="true" android:launchMode="singleTask" android:taskAffinity="net.darremote.tv.inputs"/>
+<activity android:name="net.darremote.tv.WakeDisplay" android:exported="false" android:taskAffinity="net.darremote.tv.wake" android:excludeFromRecents="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:turnScreenOn="true" android:showWhenLocked="true"/>
+<activity android:name="net.darremote.tv.Main" android:exported="false" android:launchMode="singleTop"/>
+<activity android:name="net.darremote.mobile.Main" android:exported="false"/>
+<service android:name="net.darremote.mobile.Cast" android:exported="false" android:foregroundServiceType="mediaProjection|connectedDevice"/>
+<receiver android:name="net.darremote.mobile.Cast$Action" android:exported="false"/>
+</application></manifest>

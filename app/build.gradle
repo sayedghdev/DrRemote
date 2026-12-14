@@ -1,0 +1,25 @@
+def mode = providers.gradleProperty('adsMode').orElse('off').get()
+if (!(mode in ['off','test','live'])) throw new GradleException('adsMode must be off, test or live')
+def withAds = mode != 'off'
+def appId = mode == 'test' ? 'ca-app-pub-3940256099942544~3347511713' : findProperty('admobAppId') ?: ''
+def unitId = mode == 'test' ? 'ca-app-pub-3940256099942544/6300978111' : findProperty('admobBannerId') ?: ''
+if (mode == 'live' && (!(appId ==~ /ca-app-pub-[0-9]{16}~[0-9]{10}/) ||
+    !(unitId ==~ /ca-app-pub-[0-9]{16}[/][0-9]{10}/) ||
+    appId.take(27)!=unitId.take(27) || appId.contains('3940256099942544'))) {
+    throw new GradleException('Supply production AdMob app and banner IDs for the same publisher')
+}
+android {
+    sourceSets.main.java.srcDir(withAds ? 'src/ads/java' : 'src/plain/java')
+    if (withAds) {
+        sourceSets.release.manifest.srcFile 'src/ads/AndroidManifest.xml'
+        sourceSets.debug.manifest.srcFile 'src/ads/AndroidManifest.xml'
+        defaultConfig.manifestPlaceholders = [admobAppId:appId, admobBannerId:unitId]
+    }
+}
+dependencies {
+    implementation files('libs/zxing-core-3.5.3.jar')
+    if (withAds) {
+        implementation 'com.google.android.gms:play-services-ads:25.5.0'
+        implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+    }
+}
