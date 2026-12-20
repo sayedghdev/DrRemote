@@ -1,14 +1,17 @@
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
+$python=if($env:DR_PYTHON){$env:DR_PYTHON}else{'python'}
+& $python ../native/build.py windows
+if($LASTEXITCODE){throw 'Rust build failed'}
 if (!(Test-Path runtime)) {
  jlink --add-modules java.desktop,java.prefs,jdk.crypto.ec,jdk.localedata,java.naming,java.logging,java.management,jdk.unsupported --include-locales=en,ar --strip-debug --no-header-files --no-man-pages --compress=2 --output runtime
  if($LASTEXITCODE){throw 'jlink'}
 }
 $work=New-Item -ItemType Directory -Path ("build-"+[guid]::NewGuid())
 New-Item -ItemType Directory -Path "$work/classes","$work/lib" | Out-Null
-javac -encoding UTF-8 -cp 'gson.jar;zxing.jar' -d "$work/classes" (Get-ChildItem *.java |Where-Object Name -ne 'CheckDesk.java').FullName
+javac ../app/src/main/java/net/darremote/RustCore.java -encoding UTF-8 -cp 'gson.jar;zxing.jar' -d "$work/classes" (Get-ChildItem *.java |Where-Object Name -ne 'CheckDesk.java').FullName
 if($LASTEXITCODE){throw 'compile'}
-Copy-Item gson.jar,zxing.jar "$work/lib"
+Copy-Item ../native/build/windows/drremote.dll,gson.jar,zxing.jar "$work/lib"
 jar --create --file "$work/lib/DrRemote.jar" --main-class net.darremote.mobile.Desk -C "$work/classes" . icon.png
 if($LASTEXITCODE){throw 'jar'}
 $target="$work/out/DrRemote"

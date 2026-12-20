@@ -6,7 +6,7 @@ import android.view.*;
 import static net.darremote.Lang.t;
 
 public final class Guide {
-    static final String BRAND="Dr Remote  •  2.1.13";
+    static final String BRAND="Dr Remote  •  2.2.0";
     static void settings(Common a){
         AlertDialog.Builder b=new net.darremote.IconButton.Dialog(a).setTitle(t("الإعدادات","Settings"));
         b.setItems(new String[]{t("دليل البداية","Quick start"),t("الخصوصية والأذونات","Privacy and permissions"),

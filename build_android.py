@@ -14,6 +14,7 @@ if not jar.exists(): jar=Path(os.environ.get("DR_ANDROID_JAR",root/"android36.ja
 qr=root/"app/libs/zxing-core-3.5.3.jar"
 out = root / "dist"
 out.mkdir(exist_ok=True)
+subprocess.run([sys.executable,str(root/"native/build.py"),"android"],check=True)
 windows = os.name == "nt"
 def tool(name, batch=False):
     return tools / (name + ((".bat" if batch else ".exe") if windows else ""))
@@ -44,5 +45,7 @@ for module in ("app",):
             for entry in resourcesApk.infolist():
                 z.writestr(entry.filename,resourcesApk.read(entry),compress_type=entry.compress_type)
             z.write(work/"classes.dex","classes.dex")
+            for abi in ("arm64-v8a","armeabi-v7a","x86","x86_64"):
+                z.write(root/"native/build"/abi/"libdrremote.so",f"lib/{abi}/libdrremote.so",compress_type=zipfile.ZIP_DEFLATED)
         run(tool("zipalign"),"-f","4",alignedSource,work/"aligned.apk")
         shutil.copy2(work/"aligned.apk",out/"DrRemote-unsigned.apk")

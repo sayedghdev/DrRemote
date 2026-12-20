@@ -4,8 +4,7 @@ package net.darremote;
 public final class PointerMotion {
     private PointerMotion(){}
     public static int delta(float pixels,int dimension,int speed){
-        int scale=speed==0?11000:speed==1?15500:20500;
-        return Math.max(-10000,Math.min(10000,Math.round(pixels*scale/Math.max(1,dimension))));
+        return RustCore.delta(pixels,dimension,speed);
     }
     public static final class Batch{
         private int x,y;

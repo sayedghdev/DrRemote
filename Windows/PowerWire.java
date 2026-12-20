@@ -88,7 +88,7 @@ final class PowerWire {
             if(fields.containsKey(1)){
                 features=35&(Integer)parse((byte[])fields.get(1)).getOrDefault(1,0);
                 if((features&2)==0)throw new IOException(net.darremote.Lang.t("خدمة الريموت لا تدعم الأزرار","Remote service does not support buttons"));
-                send(out,msg(1,msg(1,features,2,msg(3,1,4,"1",5,"net.darremote.tv",6,"2.1.13"))));
+                send(out,msg(1,msg(1,features,2,msg(3,1,4,"1",5,"net.darremote.tv",6,"2.2.0"))));
             }
             if(fields.containsKey(2))send(out,msg(2,msg(1,features)));
             if(fields.containsKey(8))send(out,msg(9,msg(1,parse((byte[])fields.get(8)).getOrDefault(1,0))));

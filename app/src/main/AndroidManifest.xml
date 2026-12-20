@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="net.darremote.tv" android:versionCode="45" android:versionName="2.1.13">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="net.darremote.tv" android:versionCode="46" android:versionName="2.2.0">
 <uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-feature android:name="android.hardware.microphone" android:required="false"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
 <uses-permission android:name="android.permission.CAMERA"/>
 <uses-feature android:name="android.hardware.camera" android:required="false"/>

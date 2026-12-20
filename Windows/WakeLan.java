@@ -17,9 +17,9 @@ final class WakeLan {
     }
     static boolean sameSubnet(InetAddress src,InetAddress tv,int prefix){
         if(!(src instanceof Inet4Address)||!(tv instanceof Inet4Address)||prefix<1||prefix>30)return false;
-        byte[] a=src.getAddress(),b=tv.getAddress();
-        for(int i=0;i<prefix;i++)if(((a[i/8]^b[i/8])&(128>>(i%8)))!=0)return false;
-        return true;
+        int a=java.nio.ByteBuffer.wrap(src.getAddress()).getInt();
+        int b=java.nio.ByteBuffer.wrap(tv.getAddress()).getInt();
+        return net.darremote.RustCore.subnet(a,b,prefix)!=0;
     }
     static int send(String host,String mac)throws Exception{
         byte[] data=packet(mac);

@@ -74,7 +74,7 @@ public final class Desk extends JFrame {
     volatile long generation;
     ViewPanel view;
     Desk()throws Exception{
-        super("Dr Remote    •    Windows    2.1.13");
+        super("Dr Remote    •    Windows    2.2.0");
         setDefaultCloseOperation(EXIT_ON_CLOSE);setSize(1010,760);setMinimumSize(new Dimension(836,620));setLocationRelativeTo(null);
         setIconImage(ImageIO.read(Desk.class.getResource("/icon.png")));
         JPanel root=new JPanel(new BorderLayout(16,14));root.setBackground(BG);root.setBorder(new EmptyBorder(18,20,16,20));setContentPane(root);
@@ -83,7 +83,7 @@ public final class Desk extends JFrame {
         for(String name:new String[]{"الاتصال","الريموت","الملفات","عرض التلفزيون","بث الكمبيوتر"}){
             Btn button=b(name,()->page(name));nav.add(button);add(items,button,46);
         }
-        side.add(items);side.add(text("د. سيد غانم  •  2.1.13",13,MUTED),BorderLayout.SOUTH);
+        side.add(items);side.add(text("د. سيد غانم  •  2.2.0",13,MUTED),BorderLayout.SOUTH);
         root.add(side,BorderLayout.EAST);center.setOpaque(false);root.add(center);root.add(status,BorderLayout.SOUTH);
         center.add(connectPage(),"الاتصال");center.add(controlPage(),"الريموت");center.add(filesPage(),"الملفات");
         view=new ViewPanel(this);center.add(view,"عرض التلفزيون");center.add(view.broadcastPanel(),"بث الكمبيوتر");

@@ -106,7 +106,7 @@ final class ViewPanel extends JPanel {
                 int left=(image.getWidth()-pic.getIconWidth())/2,top=(image.getHeight()-pic.getIconHeight())/2;
                 int x=e.getX()-left,y=e.getY()-top;
                 if(x<0||y<0||x>=pic.getIconWidth()||y>=pic.getIconHeight())return null;
-                return new float[]{x/(float)Math.max(1,pic.getIconWidth()-1),y/(float)Math.max(1,pic.getIconHeight()-1)};
+                return net.darremote.RustCore.point(x,y,Math.max(1,pic.getIconWidth()-1),Math.max(1,pic.getIconHeight()-1));
             }
             public void mousePressed(MouseEvent e){
                 image.requestFocusInWindow();start=null;

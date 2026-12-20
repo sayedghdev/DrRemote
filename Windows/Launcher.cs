@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Windows.Forms;
-[assembly:System.Reflection.AssemblyVersion("2.1.13.0")]
+[assembly:System.Reflection.AssemblyVersion("2.2.0.0")]
 [assembly:System.Reflection.AssemblyProduct("Dr Remote")]
 [assembly:System.Reflection.AssemblyCompany("Dr Sayed Ghanem")]
 class Launcher {

@@ -26,7 +26,6 @@ final class Viewport {
         pan(0,0);
     }
     float[] map(float x,float y){
-        float u=(x-left)/width(),v=(y-top)/height();
-        return ViewWire.point(u,v)?new float[]{u,v}:null;
+        return net.darremote.RustCore.point(x-left,y-top,width(),height());
     }
 }

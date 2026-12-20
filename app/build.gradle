@@ -23,3 +23,16 @@ dependencies {
         implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
     }
 }
+
+// Gradle and the standalone packager share the same four Rust targets.
+def rustBuild = tasks.register('compileRustCore', Exec) {
+    workingDir rootProject.projectDir
+    commandLine System.getenv('DR_PYTHON') ?: 'python', 'native/build.py', 'android'
+}
+def rustLibs = tasks.register('collectRustCore', Sync) {
+    dependsOn rustBuild
+    from(rootProject.file('native/build')) { include '*/libdrremote.so' }
+    into layout.buildDirectory.dir('rustJni')
+}
+android.sourceSets.main.jniLibs.srcDir(layout.buildDirectory.dir('rustJni'))
+tasks.named('preBuild').configure { dependsOn rustLibs }

@@ -7,14 +7,10 @@ final class VideoPacer {
     int delay,drops,stable;
     int bytesPerMs=6000;
     void feedback(int cumulative){
-        if(cumulative>drops){
-            bytesPerMs=Math.max(900,bytesPerMs*2/3);
-            delay=Math.min(120,delay+24);
-            stable=0;
-        }else if(++stable>=50){
-            bytesPerMs=Math.min(6000,bytesPerMs+300);
-            delay=Math.max(0,delay-6);stable=0;
-        }
+        long packed=net.darremote.RustCore.pace(bytesPerMs,delay,stable,cumulative>drops?1:0);
+        bytesPerMs=(int)(packed>>>32);
+        delay=(int)(packed>>>16)&65535;
+        stable=(int)packed&65535;
         drops=cumulative;
     }
     void write(DataOutputStream out,byte[] jpeg)throws IOException{

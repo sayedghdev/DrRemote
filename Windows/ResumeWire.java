@@ -25,7 +25,7 @@ public final class ResumeWire {
             BooleanSupplier pause,LongConsumer progress)throws Exception{
         MessageDigest whole=MessageDigest.getInstance("SHA-256");
         long pos=in.readLong();
-        if(pos<0||(size>=0&&pos>size))throw new IOException(net.darremote.Lang.t("حجم الجزء المحفوظ غير صحيح","Invalid partial file size"));
+        if(RustCore.chunk(pos,size,0)==0)throw new IOException(net.darremote.Lang.t("حجم الجزء المحفوظ غير صحيح","Invalid partial file size"));
         byte[] proof=new byte[32];in.readFully(proof);
         if(!MessageDigest.isEqual(proof,prefix(file,pos,whole,pause)))throw new IOException(net.darremote.Lang.t("الملف تغيّر. ألغِ النقل وابدأ من جديد","File changed. Cancel and start again."));
         progress.accept(pos);
@@ -35,6 +35,7 @@ public final class ResumeWire {
             int n=file.read(buf);
             if(n<0)break;
             if(n==0)continue;
+            if(RustCore.chunk(pos,size,n)==0)throw new IOException("Invalid source length");
             whole.update(buf,0,n);out.writeInt(n);out.write(buf,0,n);pos+=n;progress.accept(pos);
         }
         if(size>=0&&pos!=size)throw new IOException(net.darremote.Lang.t("حجم الملف تغيّر","File size changed"));
@@ -44,7 +45,7 @@ public final class ResumeWire {
             BooleanSupplier pause,LongConsumer progress)throws Exception{
         MessageDigest whole=MessageDigest.getInstance("SHA-256");
         long pos=part.length();
-        if(size>=0&&pos>size)throw new IOException(net.darremote.Lang.t("الملف تغيّر","File changed"));
+        if(RustCore.chunk(pos,size,0)==0)throw new IOException(net.darremote.Lang.t("الملف تغيّر","File changed"));
         progress.accept(pos);
         try(RandomAccessFile dst=new RandomAccessFile(part,"rw")){
             try(InputStream old=new FileInputStream(part)){
@@ -56,7 +57,7 @@ public final class ResumeWire {
                 check(pause);
                 int n=in.readInt();
                 if(n==0)break;
-                if(n<0||n>CHUNK||(size>=0&&n>size-pos))throw new IOException(net.darremote.Lang.t("جزء غير صالح","Invalid chunk"));
+                if(RustCore.chunk(pos,size,n)==0)throw new IOException(net.darremote.Lang.t("جزء غير صالح","Invalid chunk"));
                 in.readFully(buf,0,n);dst.write(buf,0,n);whole.update(buf,0,n);
                 pos+=n;progress.accept(pos);
             }

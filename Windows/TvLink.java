@@ -46,7 +46,7 @@ final class TvLink {
     static String register(String key)throws Exception{
         JSONArray permissions=new JSONArray();
         for(String p:"CONTROL_AUDIO CONTROL_INPUT_MEDIA_PLAYBACK CONTROL_INPUT_TV CONTROL_POWER CONTROL_INPUT_TEXT CONTROL_MOUSE_AND_KEYBOARD".split(" "))permissions.put(p);
-        JSONObject payload=obj("forcePairing",false,"pairingType","PROMPT","manifest",obj("manifestVersion",1,"appVersion","2.1.13","permissions",permissions));
+        JSONObject payload=obj("forcePairing",false,"pairingType","PROMPT","manifest",obj("manifestVersion",1,"appVersion","2.2.0","permissions",permissions));
         if(!key.isEmpty())payload.put("client-key",key);
         return obj("type","register","id","reg","payload",payload).toString();
     }
